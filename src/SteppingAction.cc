@@ -8,14 +8,20 @@
 #include "lcdd/core/UserRegionInformation.hh"
 
 // Geant4
+#include "G4Event.hh"
+#include "G4EventManager.hh"
 #include "G4SteppingManager.hh"
 #include "G4UserSteppingAction.hh"
 #include "G4Track.hh"
+#include "G4VPhysicalVolume.hh"
+
+// STL
+#include <cmath>
 
 namespace slic {
 
 SteppingAction::SteppingAction() :
-        Module("SteppingAction", false, true) {
+        Module("SteppingAction", false, true), m_gyrationTrackID(-1), m_gyrationStep(-1), m_gyrationEnergy(0.) {
 }
 
 SteppingAction::~SteppingAction() {
@@ -49,6 +55,9 @@ void SteppingAction::UserSteppingAction(const G4Step* step) {
     /* Check if the track should be killed. */
     checkKillTrack(step);
 
+    /* Check if the track is only gyrating in the magnetic field. */
+    checkGyratingTrack(step);
+
     m_pluginManager->stepping(step);
 }
 
@@ -60,6 +69,45 @@ void SteppingAction::checkKillTrack(const G4Step* aStep) {
         log() << LOG::always << "Killing track: " << aStep->GetTrack()->GetTrackID() << LOG::done;
         aStep->GetTrack()->SetTrackStatus(fStopAndKill);
     }
+}
+
+void SteppingAction::checkGyratingTrack(const G4Step* aStep) {
+
+    G4Track* track = aStep->GetTrack();
+    const G4int stepNumber = track->GetCurrentStepNumber();
+
+    // This is called for every step, so get out quickly for nearly all of them.
+    if (stepNumber % GYRATION_STEP_WINDOW != 0)
+        return;
+
+    // Only tracks that Geant4 will continue to step, and that are bent by the field.
+    const G4TrackStatus status = track->GetTrackStatus();
+    if ((status != fAlive && status != fSuspend) || track->GetDynamicParticle()->GetCharge() == 0.)
+        return;
+
+    const G4double energy = track->GetKineticEnergy();
+
+    /*
+     * Only compare with the check of this same track one window ago. Track IDs are reused in
+     * every event, but a track must itself have made the previous check to get here.
+     */
+    const bool hasPrevious = (m_gyrationTrackID == track->GetTrackID()) && (m_gyrationStep == stepNumber - GYRATION_STEP_WINDOW);
+    const G4double previousEnergy = m_gyrationEnergy;
+
+    m_gyrationTrackID = track->GetTrackID();
+    m_gyrationStep = stepNumber;
+    m_gyrationEnergy = energy;
+
+    if (!hasPrevious || energy >= GYRATION_MAX_ENERGY || std::abs(previousEnergy - energy) >= GYRATION_MIN_ENERGY_LOSS * previousEnergy)
+        return;
+
+    const G4Event* event = G4EventManager::GetEventManager()->GetConstCurrentEvent();
+    const G4VPhysicalVolume* volume = track->GetVolume();
+    log() << LOG::warning << "Killing gyrating track: event " << (event ? event->GetEventID() : -1)
+          << ", track " << track->GetTrackID() << " (" << track->GetDefinition()->GetParticleName() << "), kinetic energy "
+          << energy / CLHEP::keV << " keV, step " << stepNumber << ", position " << track->GetPosition() / CLHEP::mm
+          << " mm in " << (volume ? volume->GetName() : G4String("none")) << LOG::done;
+    track->SetTrackStatus(fStopAndKill);
 }
 
 bool SteppingAction::isBackScattering(const G4Step* step) {
