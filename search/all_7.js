@@ -116,5 +116,8 @@ var searchData=
   ['gps_113',['GPS',['../classslic_1_1EventSourceManager.html#a8350e08467e8beb92845d02935872af1',1,'slic::EventSourceManager']]],
   ['gpseventsource_114',['GPSEventSource',['../classslic_1_1GPSEventSource.html',1,'GPSEventSource'],['../classslic_1_1GPSEventSource.html#a8c5eaeba7fc5cdf5b75e47db8cf1b72a',1,'slic::GPSEventSource::GPSEventSource()']]],
   ['gpseventsource_2ecc_115',['GPSEventSource.cc',['../GPSEventSource_8cc.html',1,'']]],
-  ['gpseventsource_2ehh_116',['GPSEventSource.hh',['../GPSEventSource_8hh.html',1,'']]]
+  ['gpseventsource_2ehh_116',['GPSEventSource.hh',['../GPSEventSource_8hh.html',1,'']]],
+  ['gyration_5fmax_5fenergy_117',['GYRATION_MAX_ENERGY',['../classslic_1_1SteppingAction.html#ae5435d4e0f00f9604742a63b456a70bd',1,'slic::SteppingAction']]],
+  ['gyration_5fmin_5fenergy_5floss_118',['GYRATION_MIN_ENERGY_LOSS',['../classslic_1_1SteppingAction.html#af90052a32284b42af87291532538de0f',1,'slic::SteppingAction']]],
+  ['gyration_5fstep_5fwindow_119',['GYRATION_STEP_WINDOW',['../classslic_1_1SteppingAction.html#ae6b218c82837a4e6a963db267bd8a03b',1,'slic::SteppingAction']]]
 ];

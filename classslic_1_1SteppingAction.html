@@ -79,6 +79,8 @@ $(function() {
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classslic_1_1SteppingAction-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">SteppingAction Class Reference</div></div>
 </div><!--header-->
@@ -127,7 +129,20 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a082b60543d1686176a8cae53e7915606" id="r_a082b60543d1686176a8cae53e7915606"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a082b60543d1686176a8cae53e7915606">checkGyratingTrack</a> (const G4Step *step)</td></tr>
 <tr class="memitem:aff0101741eae6acbdf084c9c279979ed" id="r_aff0101741eae6acbdf084c9c279979ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff0101741eae6acbdf084c9c279979ed">checkKillTrack</a> (const G4Step *step)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a43346da1de183442bf17907d0c3dbc27" id="r_a43346da1de183442bf17907d0c3dbc27"><td class="memItemLeft" align="right" valign="top">G4double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43346da1de183442bf17907d0c3dbc27">m_gyrationEnergy</a></td></tr>
+<tr class="memitem:af85d216265d166ba1ac35f1b2f4f02a8" id="r_af85d216265d166ba1ac35f1b2f4f02a8"><td class="memItemLeft" align="right" valign="top">G4int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af85d216265d166ba1ac35f1b2f4f02a8">m_gyrationStep</a></td></tr>
+<tr class="memitem:a155d258928a704cd6ac24c44d12261e0" id="r_a155d258928a704cd6ac24c44d12261e0"><td class="memItemLeft" align="right" valign="top">G4int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a155d258928a704cd6ac24c44d12261e0">m_gyrationTrackID</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:ae5435d4e0f00f9604742a63b456a70bd" id="r_ae5435d4e0f00f9604742a63b456a70bd"><td class="memItemLeft" align="right" valign="top">static constexpr G4double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5435d4e0f00f9604742a63b456a70bd">GYRATION_MAX_ENERGY</a> = 1.0 * CLHEP::MeV</td></tr>
+<tr class="memitem:af90052a32284b42af87291532538de0f" id="r_af90052a32284b42af87291532538de0f"><td class="memItemLeft" align="right" valign="top">static constexpr G4double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af90052a32284b42af87291532538de0f">GYRATION_MIN_ENERGY_LOSS</a> = 0.01</td></tr>
+<tr class="memitem:ae6b218c82837a4e6a963db267bd8a03b" id="r_ae6b218c82837a4e6a963db267bd8a03b"><td class="memItemLeft" align="right" valign="top">static constexpr G4int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6b218c82837a4e6a963db267bd8a03b">GYRATION_STEP_WINDOW</a> = 10000</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -150,7 +165,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implementation of G4UserSteppingAction. </p>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00022">22</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00023">23</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae2ef63f9d9abd41bdf5dd84526ade78f" name="ae2ef63f9d9abd41bdf5dd84526ade78f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2ef63f9d9abd41bdf5dd84526ade78f">&#9670;&#160;</a></span>SteppingAction()</h2>
@@ -168,9 +183,9 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Class constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00017">17</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00023">23</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="Module_8cc_source.html#l00007">Module::Module()</a>.</p>
+<p class="reference">References <a class="el" href="Module_8cc_source.html#l00007">Module::Module()</a>, <a class="el" href="SteppingAction_8hh_source.html#l00089">m_gyrationEnergy</a>, <a class="el" href="SteppingAction_8hh_source.html#l00088">m_gyrationStep</a>, and <a class="el" href="SteppingAction_8hh_source.html#l00087">m_gyrationTrackID</a>.</p>
 
 </div>
 </div>
@@ -198,11 +213,50 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Class destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00021">21</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00027">27</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a082b60543d1686176a8cae53e7915606" name="a082b60543d1686176a8cae53e7915606"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a082b60543d1686176a8cae53e7915606">&#9670;&#160;</a></span>checkGyratingTrack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void checkGyratingTrack </td>
+          <td>(</td>
+          <td class="paramtype">const G4Step *</td>          <td class="paramname"><span class="paramname"><em>step</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Kill a charged, low energy track that is only gyrating in the magnetic field.</p>
+<p>A soft electron that curls up in vacuum can graze a volume boundary on every turn, e.g. the face of a vacuum volume inside another vacuum volume. It then takes millions of steps while losing practically no energy, which hangs the event and, because every step can add a trajectory point, also uses up the memory. Geant4 does not catch this, since the track does advance on every other step.</p>
+<p>The kinetic energy is compared every GYRATION_STEP_WINDOW steps. The track is killed if it is below GYRATION_MAX_ENERGY and lost less than a fraction GYRATION_MIN_ENERGY_LOSS of its energy in the last window. The first comparison is made at two windows, so no track with fewer steps is ever affected. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">step</td><td>The G4Step. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00074">74</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="LogStream_8hh_source.html#l00026">LOG::done</a>, <a class="el" href="SteppingAction_8hh_source.html#l00081">GYRATION_MAX_ENERGY</a>, <a class="el" href="SteppingAction_8hh_source.html#l00084">GYRATION_MIN_ENERGY_LOSS</a>, <a class="el" href="SteppingAction_8hh_source.html#l00078">GYRATION_STEP_WINDOW</a>, <a class="el" href="Module_8hh_source.html#l00099">Module::log()</a>, <a class="el" href="SteppingAction_8hh_source.html#l00089">m_gyrationEnergy</a>, <a class="el" href="SteppingAction_8hh_source.html#l00088">m_gyrationStep</a>, <a class="el" href="SteppingAction_8hh_source.html#l00087">m_gyrationTrackID</a>, and <a class="el" href="LogStream_8hh_source.html#l00033">LOG::warning</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00030">UserSteppingAction()</a>.</p>
+
+</div>
+</div>
 <a id="aff0101741eae6acbdf084c9c279979ed" name="aff0101741eae6acbdf084c9c279979ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aff0101741eae6acbdf084c9c279979ed">&#9670;&#160;</a></span>checkKillTrack()</h2>
 
@@ -232,11 +286,11 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00055">55</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00064">64</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="LogStream_8hh_source.html#l00033">LOG::always</a>, <a class="el" href="LogStream_8hh_source.html#l00026">LOG::done</a>, and <a class="el" href="Module_8hh_source.html#l00099">Module::log()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00024">UserSteppingAction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00030">UserSteppingAction()</a>.</p>
 
 </div>
 </div>
@@ -256,9 +310,9 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Return true if this track appears to be backscattering from a non-tracking region into the tracking region. </p><dl class="section return"><dt>Returns</dt><dd>True if track is backscattering; false if not. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00065">65</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00113">113</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00024">UserSteppingAction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00030">UserSteppingAction()</a>.</p>
 
 </div>
 </div>
@@ -283,9 +337,166 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00024">24</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8cc_source.html#l00030">30</a> of file <a class="el" href="SteppingAction_8cc_source.html">SteppingAction.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SteppingAction_8cc_source.html#l00055">checkKillTrack()</a>, <a class="el" href="UserTrackInformation_8hh_source.html#l00054">UserTrackInformation::getTrackSummary()</a>, <a class="el" href="SteppingAction_8cc_source.html#l00065">isBackScattering()</a>, <a class="el" href="PluginManagerAccessor_8hh_source.html#l00045">PluginManagerAccessor::m_pluginManager</a>, <a class="el" href="TrackSummary_8hh_source.html#l00195">TrackSummary::setBackScattering()</a>, <a class="el" href="TrackUtil_8hh_source.html#l00042">TrackUtil::setupUserTrackInformation()</a>, and <a class="el" href="TrackSummary_8cc_source.html#l00044">TrackSummary::update()</a>.</p>
+<p class="reference">References <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>, <a class="el" href="SteppingAction_8cc_source.html#l00064">checkKillTrack()</a>, <a class="el" href="UserTrackInformation_8hh_source.html#l00054">UserTrackInformation::getTrackSummary()</a>, <a class="el" href="SteppingAction_8cc_source.html#l00113">isBackScattering()</a>, <a class="el" href="PluginManagerAccessor_8hh_source.html#l00045">PluginManagerAccessor::m_pluginManager</a>, <a class="el" href="TrackSummary_8hh_source.html#l00195">TrackSummary::setBackScattering()</a>, <a class="el" href="TrackUtil_8hh_source.html#l00042">TrackUtil::setupUserTrackInformation()</a>, and <a class="el" href="TrackSummary_8cc_source.html#l00044">TrackSummary::update()</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ae5435d4e0f00f9604742a63b456a70bd" name="ae5435d4e0f00f9604742a63b456a70bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5435d4e0f00f9604742a63b456a70bd">&#9670;&#160;</a></span>GYRATION_MAX_ENERGY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4double GYRATION_MAX_ENERGY = 1.0 * CLHEP::MeV</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00081">81</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
+
+</div>
+</div>
+<a id="af90052a32284b42af87291532538de0f" name="af90052a32284b42af87291532538de0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af90052a32284b42af87291532538de0f">&#9670;&#160;</a></span>GYRATION_MIN_ENERGY_LOSS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4double GYRATION_MIN_ENERGY_LOSS = 0.01</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00084">84</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
+
+</div>
+</div>
+<a id="ae6b218c82837a4e6a963db267bd8a03b" name="ae6b218c82837a4e6a963db267bd8a03b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6b218c82837a4e6a963db267bd8a03b">&#9670;&#160;</a></span>GYRATION_STEP_WINDOW</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4int GYRATION_STEP_WINDOW = 10000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00078">78</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
+
+</div>
+</div>
+<a id="a43346da1de183442bf17907d0c3dbc27" name="a43346da1de183442bf17907d0c3dbc27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43346da1de183442bf17907d0c3dbc27">&#9670;&#160;</a></span>m_gyrationEnergy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4double m_gyrationEnergy</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00089">89</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00023">SteppingAction()</a>, and <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
+
+</div>
+</div>
+<a id="af85d216265d166ba1ac35f1b2f4f02a8" name="af85d216265d166ba1ac35f1b2f4f02a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af85d216265d166ba1ac35f1b2f4f02a8">&#9670;&#160;</a></span>m_gyrationStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4int m_gyrationStep</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00088">88</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00023">SteppingAction()</a>, and <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
+
+</div>
+</div>
+<a id="a155d258928a704cd6ac24c44d12261e0" name="a155d258928a704cd6ac24c44d12261e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a155d258928a704cd6ac24c44d12261e0">&#9670;&#160;</a></span>m_gyrationTrackID</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G4int m_gyrationTrackID</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SteppingAction_8hh_source.html#l00087">87</a> of file <a class="el" href="SteppingAction_8hh_source.html">SteppingAction.hh</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SteppingAction_8cc_source.html#l00023">SteppingAction()</a>, and <a class="el" href="SteppingAction_8cc_source.html#l00074">checkGyratingTrack()</a>.</p>
 
 </div>
 </div>
